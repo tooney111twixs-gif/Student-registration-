@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الطلاب الذكي</title>
+    <!-- تضمين مكتبة Tailwind CSS للتصميم السريع -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- شريط التنقل العلوي لمحاكاة تسجيل دخول الأدوار المختلفة -->
+    <header class="bg-indigo-900 text-white p-4 shadow-md flex justify-between items-center">
+        <h1 class="text-xl font-bold">🎓 نظام تسجيل الطلاب</h1>
+        <div class="flex gap-2">
+            <button onclick="switchRole('admin')" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">🔑 المدير</button>
+            <button onclick="switchRole('registrar')" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">📝 المسجل</button>
+            <button onclick="switchRole('finance')" class="bg-amber-600 hover:bg-amber-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">💰 المالية</button>
+            <button onclick="switchRole('student')" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm font-semibold cursor-pointer">👨‍🎓 الطالب</button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي المتغير حسب الدور -->
+    <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
+
+        <!-- ================= 1. لوحة تحكم المدير ================= -->
+        <section id="role-admin" class="role-section hidden">
+            <div class="border-l-4 border-red-600 bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h2 class="text-2xl font-bold text-red-600 mb-2">🛡️ لوحة تحكم المدير العام</h2>
+                <p class="text-gray-600 text-sm">صلاحيات كاملة: الإشراف على التقارير، تعيين الموظفين، وإصدار القرارات الاستراتيجية.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <h3 class="text-gray-500 font-medium">إجمالي الطلاب المسجلين</h3>
+                    <p class="text-4xl font-extrabold text-indigo-900 mt-2">1,240</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <h3 class="text-gray-500 font-medium">إجمالي الإيرادات المالية</h3>
+                    <p class="text-4xl font-extrabold text-emerald-600 mt-2">450,000 $</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                    <h3 class="text-gray-500 font-medium">طلبات التسجيل المعلقة</h3>
+                    <p class="text-4xl font-extrabold text-amber-500 mt-2">18</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. لوحة تحكم المسجل ================= -->
+        <section id="role-registrar" class="role-section hidden">
+            <div class="border-l-4 border-green-600 bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h2 class="text-2xl font-bold text-green-700 mb-2">📝 قسم القبول والتسجيل</h2>
+                <p class="text-gray-600 text-sm">صلاحيات المسجل: إضافة الطلاب، تعديل البيانات الأكاديمية، وإدارة الكشوفات.</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h3 class="text-lg font-bold mb-4">➕ إضافة طالب جديد بالنظام</h3>
+                <form class="grid grid-cols-1 md:grid-cols-3 gap-4" onsubmit="event.preventDefault(); alert('تم حفظ بيانات الطالب بنجاح في قاعدة البيانات الحيوية!');">
+                    <input type="text" placeholder="اسم الطالب كاملاً" class="border p-2 rounded w-full border-gray-300" required>
+                    <input type="text" placeholder="الرقم الجامعي / الهوية" class="border p-2 rounded w-full border-gray-300" required>
+                    <select class="border p-2 rounded w-full border-gray-300">
+                        <option>اختر / التخصص</option>
+                        <option>هندسة البرمجيات</option>
+                        <option>إدارة الأعمال</option>
+                        <option>علوم الحاسوب</option>
+                    </select>
+                    <button type="submit" class="md:col-span-3 bg-green-600 text-white py-2 rounded font-bold hover:bg-green-700 transition cursor-pointer">تسجيل واعتماد الطالب</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= 3. لوحة تحكم المالية ================= -->
+        <section id="role-finance" class="role-section hidden">
+            <div class="border-l-4 border-amber-500 bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h2 class="text-2xl font-bold text-amber-600 mb-2">💰 الشؤون المالية والحسابات</h2>
+                <p class="text-gray-600 text-sm">صلاحيات المحاسب: تحصيل الرسوم المدرسية، مراجعة سندات القبض، وفحص الموقف المالي.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 border-b border-gray-200">
+                            <th class="p-4">اسم الطالب</th>
+                            <th class="p-4">إجمالي الرسوم</th>
+                            <th class="p-4">المسدد</th>
+                            <th class="p-4">المتبقي</th>
+                            <th class="p-4">الحالة المادية</th>
+                            <th class="p-4">إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-medium">أحمد محمد علي</td>
+                            <td class="p-4">2000$</td>
+                            <td class="p-4 text-green-600">2000$</td>
+                            <td class="p-4">0$</td>
+                            <td class="p-4"><span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-bold">خالص السداد</span></td>
+                            <td class="p-4"><button class="text-gray-400 cursor-not-allowed text-sm" disabled>مدفوع</button></td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="p-4 font-medium">سارة عمر حسن</td>
+                            <td class="p-4">2000$</td>
+                            <td class="p-4 text-green-600">500$</td>
+                            <td class="p-4 text-red-600">1500$</td>
+                            <td class="p-4"><span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-bold">متعثر جزئياً</span></td>
+                            <td class="p-4"><button onclick="alert('فتح نافذة الدفع الإلكتروني والسند المالي')" class="text-indigo-600 hover:text-indigo-900 text-sm font-bold cursor-pointer">➕ تحصيل قسط</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= 4. لوحة تحكم الطلاب ================= -->
+        <section id="role-student" class="role-section hidden">
+            <div class="border-l-4 border-blue-600 bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h2 class="text-2xl <span class="font-bold text-green-600"></span></p>
+                        <hr class="border-gray-200">
+                        <p class="text-green-700 font-bold bg-green-50 p-2 rounded text-center"> </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 text-center py-4 text-xs">
+        &copy; 2026 مريم الحاج - نظام تسجيل الطلاب.
+    </footer>
+
+    <!-- JavaScript للتحكم في عرض الأدوار والصلاحيات حركياً -->
+    <script>
+        function switchRole(roleName) {
+            // إخفاء جميع الأقسام أولاً
+            document.querySelectorAll('.role-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // إظهار القسم المحدد بناءً على زر الضغط الحالي
